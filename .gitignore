@@ -1,6 +1,6 @@
-# Research artifacts (large/binary dumps)
+# Research artifacts (large/binary dumps) — keep small text + EDID + photos
 probes/*.bin
-photos/
+!probes/edid-*.bin
 
 # Python
 __pycache__/
