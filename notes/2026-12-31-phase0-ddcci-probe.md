@@ -104,3 +104,9 @@ active — so DDC/CI itself is fine; only input-select is dead.
       actually switch the mux (Phase 2).
 - [ ] Alternative cheap trick to evaluate: since DDC only works on active input, a
       *second* control path (UART/HID) is mandatory for switching *away* from DP1.
+
+### EDID dump (completed)
+- Both monitors: identical EDID (md5 45b764cde5ed146a61f45909c452c6e2), 256 bytes (1 CEA ext).
+- PnP manufacturer `IZD`, product code `0x2700`, serial 0x00000000, week 21 / 2019,
+  EDID v1.4, 60x34 cm (~27"), video-input-def says analog (quirk).
+- Saved: `probes/edid-HYC2700-2019w21.bin`
