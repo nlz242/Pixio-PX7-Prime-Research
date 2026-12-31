@@ -1,0 +1,13 @@
+# Research artifacts (large/binary dumps)
+probes/*.bin
+photos/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS/editor
+Thumbs.db
+.vscode/
+.idea/
