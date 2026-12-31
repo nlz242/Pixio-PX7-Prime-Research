@@ -85,8 +85,14 @@ firmware to add the missing VCP functionality.
     after each write — either the firmware ignores 0x60, or it switches and auto-falls-back
     because the target input is unconnected. **Unresolved — needs physical observation or a
     cable on DP2/HDMI1.**
-- **Open questions for owner:** which inputs are cabled per monitor? did screens blink during
-  write tests? is OSD auto-source enabled?
+- **Phase 0 verdict (2026-12-31, conclusive):** DDC/CI works (MCCS 2.1, MStar scaler), but
+  VCP 0x60 writes are **ignored by firmware** — no mux switching. Additional discovery:
+  DDC/CI only responds while **DP1 is the active input** (reads die when monitor shows DP2).
+  Details: `notes/2026-12-31-phase0-ddcci-probe.md` (incl. addendum).
+- **Cabling:** both monitors: DP1 = this PC (RX 6800 XT), DP2 = laptop via Dell dock.
+  Auto-source: OFF.
+- **Next:** Phase 1 hardware investigation — open monitor, identify scaler/UART/SPI flash,
+  look for factory menu. See Phase 1 checklist in the notes addendum.
 
 ## 6. Git workflow
 

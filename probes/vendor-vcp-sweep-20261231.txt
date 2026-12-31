@@ -1,0 +1,37 @@
+  code    current    max  note
+0x02          1      2
+0x04          0    255
+0x05          0      1
+0x08          0    255
+0x10         80    100
+0x12         50    100
+0x14          5     12
+0x16         46    100
+0x18         47    100
+0x1A         50    100
+0x52          0    255
+0x60         15     14
+0xAA          1    255
+0xAC      17692      3
+0xAE      14678      0
+0xB2          1      8
+0xB6          3      5
+0xC6      17868  65535
+0xC8      22021      0
+0xC9          0  65535
+0xD6          1    255
+0xDC          0    255
+0xDF        513    255
+0xFD        116  65535
+0x62          -      -  VCPError('failed to get VCP feature: The monitor does not su (unadvertised)
+0x6C         50    255 (unadvertised)
+0x6D          -      -  VCPError('failed to get VCP feature: The monitor does not su (unadvertised)
+0x86          -      -  VCPError('failed to get VCP feature: The monitor does not su (unadvertised)
+0x87          -      -  VCPError('failed to get VCP feature: The monitor does not su (unadvertised)
+0x88          -      -  VCPError('failed to get VCP feature: The monitor does not su (unadvertised)
+0x8D          -      -  VCPError('failed to get VCP feature: The monitor does not su (unadvertised)
+0x8E          -      -  VCPError('failed to get VCP feature: The monitor does not su (unadvertised)
+0xEF          -      -  VCPError('failed to get VCP feature: The monitor does not su (unadvertised)
+0xF1          -      -  VCPError('failed to get VCP feature: The monitor does not su (unadvertised)
+0xF3          -      -  VCPError('failed to get VCP feature: The monitor does not su (unadvertised)
+0xF8          -      -  VCPError('failed to get VCP feature: The monitor does not su (unadvertised)
