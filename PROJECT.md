@@ -74,9 +74,19 @@ firmware to add the missing VCP functionality.
 
 ## 5. Current status
 
-- **Phase:** 0 (not started yet — folder was empty when this document was created).
-- **Known facts:** none verified yet; the "no VESA VCP support" claim comes from the owner's
-  initial observation and must be confirmed with actual probing.
+- **Phase:** 0 — in progress. First DDC/CI probe done 2026-12-31
+  (see `notes/2026-12-31-phase0-ddcci-probe.md`).
+- **Verified facts:**
+  - 2x PX7 Prime (WMI: `HYC` / `HYC2700`) on AMD RX 6800 XT, Windows host.
+  - **DDC/CI works**; MCCS v2.1; scaler string says **MStar**.
+  - VCP 0x60 (input select) advertises 0x0F=DP1, 0x10=DP2, 0x11=HDMI1; reads work
+    (currently DP1 on both). Luminance writes stick.
+  - Input-select *writes* return OK but readback stays DP1, with a transient DDC error right
+    after each write — either the firmware ignores 0x60, or it switches and auto-falls-back
+    because the target input is unconnected. **Unresolved — needs physical observation or a
+    cable on DP2/HDMI1.**
+- **Open questions for owner:** which inputs are cabled per monitor? did screens blink during
+  write tests? is OSD auto-source enabled?
 
 ## 6. Git workflow
 
