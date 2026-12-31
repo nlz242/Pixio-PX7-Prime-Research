@@ -49,3 +49,58 @@
 ## Tools
 - `tools/probe_vcp.py` — read-only capability probe (+ optional --write tests).
 - Raw dumps in `probes/vcp-probe-*.json`.
+
+---
+
+## Addendum (same day, later): conclusive tests
+
+### Test results
+1. **Write 0x60=0x10 (DP2) while on DP1** → returns OK, screen unchanged, readback stays 15.
+   Owner confirmed visually: "both still show this PC's desktop unchanged".
+2. **Burst writes** (0x60=0x10 x5, 400ms apart) → all OK, readback still 15, no screen change.
+3. **OSD switch to DP2 (manual joystick)** → screen switches fine. Then **all DDC reads over
+   the DP1 cable fail** ("invalid value in command field", 15/15 failures over 30s), while
+   writes still return OK but have no effect.
+4. **Write 0x60=0x0F while monitor displays DP2** → OK, screen stays on DP2.
+5. **OSD switch back to DP1** → DDC reads work again immediately.
+6. Luminance write 80→81 works and sticks (when DP1 active).
+
+### DDC gating rule discovered
+**DDC/CI (reads at least) only functions on the monitor while DP1 is the active input.**
+When the active input is DP2/HDMI1, the DP1 AUX channel gets no valid DDC/CI responses.
+Consequence: we cannot query or control a monitor while it is displaying another input —
+unless we cable the *target* input to the controlling PC (impossible for all inputs at once).
+
+### Vendor VCP sweep (monitor 0, read-only)
+```
+0x02=1/2  0x04=0/255  0x05=0/1  0x08=0/255  0x10=80/100  0x12=50/100
+0x14=5/12 0x16=46/100 0x18=47/100 0x1A=50/100 0x52=0/255 0x60=15/14
+0xAA=1/255 0xAC=17692/3 0xAE=14678/0 0xB2=1/8 0xB6=3/5 0xC6=17868/65535
+0xC8=22021/0 0xC9=0/65535 0xD6=1/255 0xDC=0/255 0xDF=513/255 0xFD=116/65535
+0x6C=50/255 (unadvertised but responds!)
+0x62,0x6D,0x86,0x87,0x88,0x8D,0x8E,0xEF,0xF1,0xF3,0xF8 -> not supported
+```
+- 16-bit-looking values (0xAC, 0xC6, 0xC8, 0xDF, 0xFD) suggest vendor telemetry/extended
+  data, not input control. No obvious alternate input-select code found by reading alone.
+- 0x6C responds although unadvertised — worth a cautious write test later.
+
+### CONCLUSION (Phase 0 verdict)
+**VESA VCP 0x60 is advertised and accepted at the I2C level but ignored by the MStar
+firmware for actual mux switching.** The owner's original impression ("no VESA VCP support")
+is confirmed for input control. Brightness/contrast/etc. DO work over DDC/CI when DP1 is
+active — so DDC/CI itself is fine; only input-select is dead.
+
+### Phase 1 plan (hardware)
+- [ ] Open monitor back cover; photograph main PCB: scaler chip marking (MStar part #),
+      SPI flash chip (part #), UART test pads (TX/RX/GND), any internal headers.
+- [ ] Check for a hidden factory/service menu in the OSD (some MStar panels: hold joystick
+      in a corner, or key combo).
+- [ ] Identify UART protocol: MStar scalers often expose a factory UART (commonly 115200 8N1,
+      3.3V logic). If found: USB-TTL adapter (e.g. CP2102/CH343), log boot messages,
+      look for commands that switch input mux.
+- [ ] If UART yields a command interface → test input switching over it from Windows
+      (USB-TTL on the PC side; note: monitor must be disassembled or pads accessible).
+- [ ] Fallback: SPI flash dump (CH341A) → analyze firmware for 0x60 handler → patch to
+      actually switch the mux (Phase 2).
+- [ ] Alternative cheap trick to evaluate: since DDC only works on active input, a
+      *second* control path (UART/HID) is mandatory for switching *away* from DP1.
