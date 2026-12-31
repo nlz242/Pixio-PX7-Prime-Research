@@ -1,0 +1,46 @@
+[
+  {
+    "index": 0,
+    "capabilities": {
+      "prot": "monitor",
+      "type": "lcd",
+      "model": "",
+      "mswhql": "1",
+      "asset_eep": "",
+      "mccs_ver": "2.1",
+      "window": "",
+      "vcpname": "",
+      "inputs": "[<InputSource.DP1: 15>, <InputSource.DP2: 16>, <InputSource.HDMI1: 17>]",
+      "color_presets": "[<ColorPreset.COLOR_TEMP_6500K: 5>, <ColorPreset.COLOR_TEMP_9300K: 8>, <ColorPreset.COLOR_TEMP_USER1: 11>, <ColorPreset.COLOR_TEMP_USER2: 12>]"
+    },
+    "reads": {
+      "input_source": "15",
+      "luminance": "80",
+      "contrast": "50",
+      "power_mode": "1"
+    },
+    "errors": []
+  },
+  {
+    "index": 1,
+    "capabilities": {
+      "prot": "monitor",
+      "type": "lcd",
+      "model": "",
+      "mswhql": "1",
+      "asset_eep": "",
+      "mccs_ver": "2.1",
+      "window": "",
+      "vcpname": "",
+      "inputs": "[<InputSource.DP1: 15>, <InputSource.DP2: 16>, <InputSource.HDMI1: 17>]",
+      "color_presets": "[<ColorPreset.COLOR_TEMP_6500K: 5>, <ColorPreset.COLOR_TEMP_9300K: 8>, <ColorPreset.COLOR_TEMP_USER1: 11>, <ColorPreset.COLOR_TEMP_USER2: 12>]"
+    },
+    "reads": {
+      "input_source": "15",
+      "luminance": "80",
+      "contrast": "50",
+      "power_mode": "1"
+    },
+    "errors": []
+  }
+]
