@@ -78,7 +78,16 @@ firmware to add the missing VCP functionality.
 - **Known facts:** none verified yet; the "no VESA VCP support" claim comes from the owner's
   initial observation and must be confirmed with actual probing.
 
-## 6. Folder conventions
+## 6. Git workflow
+
+- Repo: https://github.com/nlz242/Pixio-PX7-Prime-Research (public)
+- **`main` is protected**: no direct pushes (admins included). All changes go through a
+  branch + pull request, then merge the PR.
+- Suggested branch naming: `phase<N>/<short-topic>` or `docs/<topic>`, `fix/<topic>`.
+- Commit messages: imperative, describe the *what and why* of the research finding.
+- After merging a PR, keep `PROJECT.md` §5 status in sync with reality.
+
+## 7. Folder conventions
 
 - This file (`PROJECT.md`) = living project knowledge. **Update it** when you learn something
   durable (e.g. "VCP 0x60 exists but doesn't switch", "scaler chip is XYZ", "UART at 115200").
@@ -90,7 +99,7 @@ firmware to add the missing VCP functionality.
   - `photos/` — PCB, label, connector photos
 - Don't overwrite previous notes; append or create dated files.
 
-## 7. Rules for agents working here
+## 8. Rules for agents working here
 
 1. Read `PROJECT.md` before acting; update §5 (Current status) and relevant sections after
    findings.
